@@ -1,0 +1,5 @@
+Contact: mailto:security@noxwarden.com
+Expires: 2027-12-19T00:00:00.000Z
+Preferred-Languages: en, ru
+Canonical: https://noxwarden.com/.well-known/security.txt
+Policy: https://noxwarden.com/security.html
