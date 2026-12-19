@@ -122,10 +122,13 @@ nav.main a:hover,nav.main a:focus-visible{opacity:1}
 .pill:focus-visible,.speak:focus-visible,nav.main a:focus-visible{outline:2px solid var(--lapis);outline-offset:3px}
 .hud{position:absolute;top:108px;left:0;right:0;pointer-events:none;color:var(--dim)}
 .hud .wrap{display:flex;justify-content:space-between}
-.hud span{display:block;line-height:1.9}
+.hud span{display:block;line-height:1.9;min-height:1.9em;white-space:nowrap}
+.hud b{font-weight:400;color:#868CA0}
+.hud .cur::after{content:"";display:inline-block;width:.55em;height:1em;margin-left:2px;vertical-align:-2px;background:var(--mute);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 .scrollcue{position:absolute;left:50%;bottom:22px;width:1px;height:46px;background:linear-gradient(var(--ink),transparent);opacity:.4;transform-origin:top;animation:cue 2.4s cubic-bezier(.6,0,.2,1) infinite}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-@media(max-width:860px){.hero .copy .wrap{grid-template-columns:1fr}.hud{display:none}}
+@media(max-width:860px){.hero .copy .wrap{grid-template-columns:1fr}.hud{top:92px}.hud span:not(.m){display:none}.hud span{font-size:11px;white-space:normal}}
 
 /* manifesto */
 .manifesto{padding:clamp(120px,18vw,260px) 0}
@@ -264,7 +267,7 @@ footer a:hover{color:var(--ink)}
   <div class="fallback" aria-hidden="true"></div>
   <div class="veil" aria-hidden="true"></div>
   <div class="hud mono" aria-hidden="true">
-    <div class="wrap"><div><span>NOXWARDEN / WATCH</span><span id="clock">--:--:-- CET</span><span>REG. (EU) 2024/1689 · ART. 15</span></div></div>
+    <div class="wrap"><div id="sess"></div></div>
   </div>
   <div class="copy">
     <div class="wrap">
@@ -440,9 +443,52 @@ function t(t,e,i){return Math.max(t,Math.min(e,i))}var e=class{isRunning=!1;valu
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // clock + countdown
-  const clk = document.getElementById('clock');
-  const tick = () => { clk.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/Brussels', hour12: false }) + ' CET'; };
-  tick(); setInterval(tick, 1000);
+  // the visitor's session, read from what the browser reports about itself; nothing is sent or stored
+  const sess = (() => {
+    const nav = navigator, ua = nav.userAgent;
+    const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC');
+    const EU = /^(Europe\/(Vienna|Brussels|Sofia|Zagreb|Prague|Copenhagen|Tallinn|Helsinki|Mariehamn|Paris|Berlin|Busingen|Athens|Budapest|Dublin|Rome|Riga|Vilnius|Luxembourg|Malta|Amsterdam|Warsaw|Lisbon|Bucharest|Bratislava|Ljubljana|Madrid|Stockholm|Nicosia)|Asia\/(Nicosia|Famagusta)|Atlantic\/(Madeira|Azores|Canary)|Africa\/Ceuta|America\/(Guadeloupe|Martinique|Cayenne|St_Martin)|Indian\/(Reunion|Mayotte))$/.test(tz);
+    const os = /iPhone|iPod/.test(ua) ? 'IOS' : /iPad/.test(ua) ? 'IPADOS' : /Android/.test(ua) ? 'ANDROID' : /Mac OS X/.test(ua) ? 'MACOS' : /Windows/.test(ua) ? 'WINDOWS' : /CrOS/.test(ua) ? 'CHROMEOS' : /Linux/.test(ua) ? 'LINUX' : 'UNKNOWN OS';
+    const m = ua.match(/(Edg|OPR|YaBrowser|Firefox|FxiOS|CriOS|Chrome)\/(\d+)/) || ua.match(/Version\/(\d+).*(Safari)/);
+    const names = { Edg: 'EDGE', OPR: 'OPERA', YaBrowser: 'YANDEX', Firefox: 'FIREFOX', FxiOS: 'FIREFOX', CriOS: 'CHROME', Chrome: 'CHROME' };
+    const br = !m ? 'BROWSER' : m[2] === 'Safari' ? 'SAFARI ' + m[1] : names[m[1]] + ' ' + m[2];
+    const lang = (nav.language || 'en').toUpperCase();
+    const dpr = Math.round((devicePixelRatio || 1) * 10) / 10;
+    const scr = `${screen.width}×${screen.height}${dpr > 1 ? ' @' + dpr + 'X' : ''}`;
+    let via = '';
+    try { const r = document.referrer && new URL(document.referrer).hostname.replace(/^www\./, ''); if (r && r !== location.hostname.replace(/^www\./, '')) via = 'VIA ' + r.toUpperCase(); } catch (e) {}
+    const sec = location.protocol === 'https:' ? 'TLS ✓' : (isSecureContext ? 'SECURE CONTEXT ✓' : 'NO TLS');
+    const cores = nav.hardwareConcurrency ? nav.hardwareConcurrency + ' CORES' : '';
+    const mem = nav.deviceMemory ? (nav.deviceMemory >= 8 ? '8+ GB' : nav.deviceMemory + ' GB') : '';
+    const time = () => new Date().toLocaleTimeString('en-GB', { hour12: false });
+    return [
+      { t: 'NOXWARDEN / WATCH', m: false },
+      { t: `YOUR SESSION · ${tz.toUpperCase()} · `, live: time, m: true },
+      { t: [os, br, lang, scr].join(' · '), m: false },
+      { t: [sec, cores, mem, via].filter(Boolean).join(' · '), m: false },
+      { t: 'AI ACT · ' + (EU ? 'APPLIES IN YOUR JURISDICTION' : 'APPLIES IF YOU SERVE THE EU MARKET'), m: true },
+      { t: 'NOTHING LEAVES THIS BROWSER', m: false, dim: true },
+    ];
+  })();
+  {
+    const box = document.getElementById('sess');
+    const els = sess.map(l => { const e = document.createElement('span'); if (l.m) e.className = 'm'; box.appendChild(e); return e; });
+    const fill = (e, l) => { e.textContent = l.t; if (l.live) { const b = document.createElement('b'); b.textContent = l.live(); e.appendChild(b); } };
+    const live = () => sess.forEach((l, i) => { if (l.live && els[i].lastChild && els[i].lastChild.tagName === 'B') els[i].lastChild.textContent = l.live(); });
+    setInterval(live, 1000);
+    if (reduce) sess.forEach((l, i) => fill(els[i], l));
+    else {
+      let li = 0, ci = 0;
+      const type = () => {
+        const l = sess[li], e = els[li];
+        if (!l) return;
+        e.classList.add('cur');
+        if (ci < l.t.length) { e.textContent = l.t.slice(0, ++ci); setTimeout(type, 8 + Math.random() * 14); }
+        else { fill(e, l); e.classList.remove('cur'); li++; ci = 0; setTimeout(type, 120); }
+      };
+      setTimeout(type, 1500);
+    }
+  }
   const T = new Date(2027, 11, 2), N = new Date(); N.setHours(0, 0, 0, 0);
   document.getElementById('days').textContent = Math.max(0, Math.round((T - N) / 864e5));
 
@@ -641,7 +687,7 @@ if (renderer) {
       // narrow screens: fit the mark between the header and the headline
       const upp = 2 * 1600 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / h;
       const cr = canvas.getBoundingClientRect(), hr = document.getElementById('h1').getBoundingClientRect();
-      const top = 84, bottom = Math.max(top + 160, hr.top - cr.top - 14);
+      const hud = document.querySelector('.hud'), top = hud ? hud.getBoundingClientRect().bottom - cr.top + 6 : 84, bottom = Math.max(top + 160, hr.top - cr.top - 14);
       const markW = W * scale, markH = H * scale;
       const sc = Math.min((w * .9 * upp) / markW, ((bottom - top) * upp) / markH);
       const cyPx = (top + bottom) / 2;
