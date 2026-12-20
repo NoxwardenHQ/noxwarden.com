@@ -19,6 +19,7 @@ Noxwarden works with governments, systemic banks and operators of critical infra
 - X: https://x.com/noxwardenHQ
 - Bluesky: https://bsky.app/profile/noxwarden.com
 - YouTube: https://www.youtube.com/@noxwarden
+- GitHub: https://github.com/NoxwardenHQ
 
 ## Optional
 
