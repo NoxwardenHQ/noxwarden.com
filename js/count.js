@@ -1,5 +1,5 @@
 // Noxwarden page count: one anonymous request to GoatCounter. No cookies, nothing stored on your device.
-// Sent: page path, page title, the referring site (domain only) and screen size. GoatCounter derives the country
+// Sent: page path, page title, the referring site (domain only) and screen size. GoatCounter derives the country and region
 // from the IP address and does not store the address. Not sent with Global Privacy Control or Do Not Track,
 // from automated browsers, or from copies of the site served anywhere but noxwarden.com.
 (() => {
