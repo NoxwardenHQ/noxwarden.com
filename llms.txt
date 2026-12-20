@@ -1,0 +1,22 @@
+# Noxwarden
+
+> Noxwarden secures, deploys and certifies artificial intelligence for governments, systemic banks and critical infrastructure: AI security, cyber defence, AI deployment and EU AI Act conformity.
+
+Noxwarden works with governments, systemic banks and operators of critical infrastructure in the European Union. It tests AI systems the way a determined attacker would, defends the institutions that run them, builds AI that is governed from the start, and produces the evidence that regulators ask for under the EU AI Act (Regulation (EU) 2024/1689), NIS2, DORA and the Cyber Resilience Act.
+
+## Domains
+
+- [AI security and red-teaming](https://noxwarden.com/ai-security.html): Red-teaming of LLM applications and AI agents, prompt-injection defence, model supply-chain integrity, runtime guardrails.
+- [Cyber defence](https://noxwarden.com/cyber-defence.html): Detection and response, incident command, zero-trust architecture; NIS2, DORA and Cyber Resilience Act reporting.
+- [AI deployment](https://noxwarden.com/ai-deployment.html): Private and sovereign AI architecture, release-gated evaluation, human-oversight design, AI literacy.
+- [EU AI Act compliance](https://noxwarden.com/eu-ai-act-compliance.html): AI inventory, risk classification, Annex IV documentation, Article 27 impact assessments, ISO/IEC 42001.
+- [AI assurance](https://noxwarden.com/ai-assurance.html): Readiness examinations, evidence vaults, post-market monitoring, serious-incident drills, board attestation.
+
+## Contact
+
+- Engagements: hello@noxwarden.com
+- Vulnerability reports: security@noxwarden.com — [Responsible disclosure](https://noxwarden.com/security.html), [security.txt](https://noxwarden.com/.well-known/security.txt)
+
+## Optional
+
+- [Privacy notice](https://noxwarden.com/privacy.html): no cookies, no analytics, no third-party requests.
