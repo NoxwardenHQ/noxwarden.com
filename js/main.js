@@ -64,7 +64,8 @@
 
     const bot = nav.webdriver || /HeadlessChrome|Headless|bot\b|crawler|spider|GPTBot|ChatGPT|OAI-SearchBot|Claude|anthropic|Perplexity|Bytespider|CCBot|Google-Extended|Applebot|PetalBot|facebookexternalhit|python-requests|curl|wget|Playwright|Puppeteer|Selenium/i.test(ua);
     const firstParty = () => {
-      const third = performance.getEntriesByType('resource').filter(e => /^https?:/.test(e.name) && new URL(e.name).origin !== location.origin).length;
+      const counted = window.noxCount === 'counted';
+      const third = performance.getEntriesByType('resource').filter(e => /^https?:/.test(e.name) && new URL(e.name).origin !== location.origin && !(counted && /goatcounter\.com$/.test(new URL(e.name).hostname))).length + (counted ? 1 : 0);
       const csp = !!document.querySelector('meta[http-equiv="Content-Security-Policy"]');
       return ['THIS PAGE', third + (third === 1 ? ' THIRD-PARTY REQUEST' : ' THIRD-PARTY REQUESTS'), (document.cookie ? document.cookie.split(';').length : 0) + ' COOKIES', csp ? 'CSP ENFORCED' : ''].filter(Boolean).join(' · ');
     };
@@ -80,7 +81,8 @@
       { t: 'AI ACT · ' + (EU ? 'APPLIES IN YOUR JURISDICTION' : 'APPLIES IF YOU SERVE THE EU MARKET'), m: true },
       { t: `AI ACT HIGH-RISK · ${ago(new Date(2027, 11, 2))} DAYS · CRA · ${ago(new Date(2027, 11, 11))} DAYS` },
       bot ? { t: 'AUTOMATED AGENT DETECTED · HELLO, MACHINE', m: true, cls: 'machine' } : null,
-      { t: 'NOTHING LEAVES THIS BROWSER' },
+      { t: () => ({ counted: '1 ANONYMOUS PAGE COUNT · NO COOKIES · NO IP STORED', signal: 'PAGE NOT COUNTED · YOUR PRIVACY SIGNAL IS HONOURED', automated: 'PAGE NOT COUNTED · AUTOMATED BROWSER' })[window.noxCount] || 'PAGE NOT COUNTED' },
+      { t: 'THIS PANEL NEVER LEAVES YOUR BROWSER' },
     ].filter(Boolean);
     return { lines, ready: Promise.race([Promise.all(prep), new Promise(r => setTimeout(r, 1400))]) };
   })();

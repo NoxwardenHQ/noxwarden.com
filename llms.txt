@@ -23,4 +23,4 @@ Noxwarden works with governments, systemic banks and operators of critical infra
 
 ## Optional
 
-- [Privacy notice](https://noxwarden.com/privacy.html): no cookies, no analytics, no third-party requests.
+- [Privacy notice](https://noxwarden.com/privacy.html): no cookies and no tracking; one anonymous page count per visit, with no IP addresses stored.
