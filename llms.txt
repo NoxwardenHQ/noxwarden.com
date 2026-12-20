@@ -16,6 +16,9 @@ Noxwarden works with governments, systemic banks and operators of critical infra
 
 - Engagements: hello@noxwarden.com
 - Vulnerability reports: security@noxwarden.com — [Responsible disclosure](https://noxwarden.com/security.html), [security.txt](https://noxwarden.com/.well-known/security.txt)
+- X: https://x.com/noxwardenHQ
+- Bluesky: https://bsky.app/profile/noxwarden.com
+- YouTube: https://www.youtube.com/@noxwarden
 
 ## Optional
 
