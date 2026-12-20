@@ -21,6 +21,15 @@ Noxwarden works with governments, systemic banks and operators of critical infra
 - YouTube: https://www.youtube.com/@noxwarden
 - GitHub: https://github.com/NoxwardenHQ
 
+## Open source
+
+- [eu-ai-act-obligations](https://github.com/NoxwardenHQ/eu-ai-act-obligations): the EU AI Act as open data, with an obligations questionnaire at https://noxwardenhq.github.io/eu-ai-act-obligations/
+- [ai-act-templates](https://github.com/NoxwardenHQ/ai-act-templates): fill-in templates for EU AI Act, NIS2 and DORA documentation
+- [llm-redteam-evidence](https://github.com/NoxwardenHQ/llm-redteam-evidence): LLM red-team harness with evidence reports for AI Act Article 15
+- [agent-permission-lint](https://github.com/NoxwardenHQ/agent-permission-lint): linter for MCP and AI-agent tool configurations
+- [threat-watch](https://github.com/NoxwardenHQ/threat-watch): daily feed of exploited vulnerabilities and AI incidents
+- [awesome-eu-ai-act](https://github.com/NoxwardenHQ/awesome-eu-ai-act): verified list of EU AI Act resources
+
 ## Optional
 
 - [Privacy notice](https://noxwarden.com/privacy.html): no cookies and no tracking; one anonymous page count per visit, with no IP addresses stored.
