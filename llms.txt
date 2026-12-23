@@ -12,6 +12,10 @@ Noxwarden works with governments, systemic banks and operators of critical infra
 - [EU AI Act compliance](https://noxwarden.com/eu-ai-act-compliance.html): AI inventory, risk classification, Annex IV documentation, Article 27 impact assessments, ISO/IEC 42001.
 - [AI assurance](https://noxwarden.com/ai-assurance.html): Readiness examinations, evidence vaults, post-market monitoring, serious-incident drills, board attestation.
 
+## Research and articles
+
+- [Insights](https://noxwarden.com/insights.html): agent-configuration study, articles on prompt injection and the AI Act, weekly threat notes, sample report
+
 ## Contact
 
 - Engagements: hello@noxwarden.com
